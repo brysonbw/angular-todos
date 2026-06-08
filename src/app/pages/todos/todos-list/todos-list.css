@@ -1,0 +1,13 @@
+.todo-actions {
+  display: flex;
+  flex-direction: wrap;
+  gap: 0.5rem;
+}
+
+.add-todo-btn {
+  background-color: var(--info);
+}
+
+.add-todo-btn:hover {
+  opacity: 0.9;
+}

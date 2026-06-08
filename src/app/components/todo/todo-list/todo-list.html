@@ -1,0 +1,24 @@
+<ul class="todo-list">
+  @for (todo of items(); track todo.id) {
+    <li>
+      <app-todo-item [todo]="todo" (toggleTodoCompleted)="onToggleTodoCompleted($event)">
+        <div todo-content>
+          <button class="todo-content" (click)="onTodoItemClick(todo)">
+            {{ todo.content }}
+          </button>
+        </div>
+
+        <div todo-actions>
+          <button class="delete-btn" (click)="onDeleteTodoItem(todo)">
+            <fa-icon [icon]="faTrash" size="1x" />
+          </button>
+          <button class="edit-btn" (click)="onEditTodoItem(todo)">
+            <fa-icon [icon]="faEdit" size="1x" />
+          </button>
+        </div>
+      </app-todo-item>
+    </li>
+  } @empty {
+    <app-ui-empty-placeholder></app-ui-empty-placeholder>
+  }
+</ul>

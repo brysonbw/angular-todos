@@ -1,0 +1,31 @@
+@if (todo(); as item) {
+  <app-ui-card>
+    <div card-header class="card-header">
+      @if (showCompletedCheckbox()) {
+        <input
+          class="completed-checkbox"
+          type="checkbox"
+          [checked]="item.completed"
+          (change)="onToggleCompletedChange(item.id, $event)"
+        />
+      }
+      <div class="todo-content">
+        <ng-content select="[todo-content]"></ng-content>
+      </div>
+
+      <div class="todo-actions">
+        <ng-content select="[todo-actions]"></ng-content>
+      </div>
+    </div>
+
+    <div card-content class="card-content">
+      <ng-content select="[todo-details]"></ng-content>
+    </div>
+
+    <div class="card-footer">
+      <ng-content select="[todo-footer]"></ng-content>
+    </div>
+  </app-ui-card>
+} @else {
+  <app-ui-empty-placeholder></app-ui-empty-placeholder>
+}

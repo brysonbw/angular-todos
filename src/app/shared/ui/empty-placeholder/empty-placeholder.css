@@ -1,0 +1,25 @@
+:host {
+  --card-border-color: var(--background);
+}
+
+.empty-placeholder-card {
+  background-color: var(--accent-contrast);
+  border: 0.0625rem solid;
+  border-color: var(--card-border-color);
+  border-radius: 6px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 10%;
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .empty-placeholder-card.caption {
+    padding: 1rem 10rem;
+  }
+}

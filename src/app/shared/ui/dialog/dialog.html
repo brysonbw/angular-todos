@@ -1,0 +1,26 @@
+<div
+  class="dialog-backdrop"
+  [class.active]="isDialogOpen"
+  (click)="close()"
+  role="button"
+  tabindex="0"
+  aria-label="Close dialog"
+></div>
+
+<dialog #dialogRef class="dialog-card">
+  <div class="dialog-header">
+    <ng-content select="[dialog-header]"
+      ><h3>{{ title }}</h3></ng-content
+    >
+  </div>
+  <div class="dialog-body">
+    <ng-content select="[dialog-content]"></ng-content>
+  </div>
+
+  @if (showFooter()) {
+    <div class="dialog-footer">
+      <ng-content select="[dialog-footer]"></ng-content>
+      <button (click)="close()" class="ui-button" type="button">{{ closeButtonText() }}</button>
+    </div>
+  }
+</dialog>

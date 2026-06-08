@@ -1,0 +1,18 @@
+<div class="card" [attr.data-ui]="UI_COMPONENT_ATTRS.CARD">
+  <div class="card-header">
+    <div class="header">
+      <ng-content select="[card-header]"></ng-content>
+    </div>
+    <div class="card-actions">
+      <ng-content select="[card-actions]"></ng-content>
+    </div>
+  </div>
+
+  <div class="card-content">
+    <ng-content select="[card-content]"></ng-content>
+  </div>
+
+  <div class="card-footer">
+    <ng-content select="[card-footer]"></ng-content>
+  </div>
+</div>

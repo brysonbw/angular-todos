@@ -1,0 +1,118 @@
+.header {
+  margin-top: 1rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo {
+  height: 1.8rem;
+  width: auto;
+  align-items: center;
+  margin-right: 0.5rem;
+  border-radius: 30px;
+}
+
+.app-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.nav-items {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-item-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-item-dropdown button[class*='ui-button'] {
+  background-color: transparent;
+}
+
+.nav-item-dropdown button[class*='ui-button']:hover {
+  border-color: 1px solid var(--white);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 6px 0;
+  list-style: none;
+  z-index: 50;
+}
+
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: transparent;
+}
+
+.nav-item-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a,
+.dropdown-menu li .logout-btn {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #334155;
+  text-decoration: none;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-menu li .logout-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.dropdown-menu .divider {
+  height: 1px;
+  background-color: #e2e8f0;
+  margin: 6px 0;
+}
+
+@media only screen and (max-width: 640px) {
+  .logo {
+    height: 1.65rem;
+  }
+
+  .app-title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .github-logo {
+    filter: invert(1);
+  }
+}

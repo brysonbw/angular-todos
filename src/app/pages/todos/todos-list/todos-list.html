@@ -1,0 +1,57 @@
+<div class="container">
+  <h2>Todos</h2>
+
+  @if (todos$ | async; as items) {
+    <div class="todo-actions">
+      <button class="ui-button add-todo-btn" (click)="onAddTodo()">Add Todo</button>
+      <button class="ui-button" [disabled]="items.length === 0" (click)="onClearAll()">
+        Clear All
+      </button>
+    </div>
+
+    <app-todo-list
+      [items]="items"
+      (toggleTodoCompleted)="handleToggleTodoCompleted($event)"
+      (todoItemClicked)="navigateToTodoDetail($event)"
+      (deleteTodoItem)="handleDeleteTodoItem($event)"
+      (editTodoItem)="handleEditTodoItem($event)"
+    ></app-todo-list>
+  } @else {
+    <div class="todo-actions">
+      <button class="ui-button add-todo-btn" disabled>Add Todo</button>
+      <button class="ui-button" disabled>Clear All</button>
+    </div>
+    <app-ui-loading-indicator></app-ui-loading-indicator>
+  }
+</div>
+
+<app-ui-dialog #todoDialog [showFooter]="false">
+  <div dialog-header>
+    @if (isEditingTodo) {
+      <h3>Edit Todo</h3>
+    } @else {
+      <h3>Add New Todo</h3>
+    }
+  </div>
+  <div dialog-content>
+    <form [formGroup]="todoForm" class="todo-form" (ngSubmit)="onSubmitTodoForm()">
+      <div class="form-group">
+        @if (contentInvalid) {
+          <small class="field-error-msg">{{ contentInvalid }}</small>
+        }
+        <label for="content" class="form-label"> Content </label>
+        <textarea
+          id="content"
+          formControlName="content"
+          class="form-control text-area"
+          placeholder="Enter todo content..."
+        >
+        </textarea>
+      </div>
+      <div class="form-group-actions">
+        <button type="submit" class="ui-button">{{ isEditingTodo ? 'Update' : 'Submit' }}</button>
+        <button type="button" class="ui-button" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</app-ui-dialog>

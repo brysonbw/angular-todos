@@ -1,0 +1,19 @@
+<div class="container">
+  @if (todo) {
+    <app-todo-item [todo]="todo" [showCompletedCheckbox]="false">
+      <div todo-content>
+        {{ todo.content }}
+      </div>
+      <div class="todo-details" todo-details>
+        <p>Status: {{ todo.completed ? 'Completed' : 'Pending' }}</p>
+        <p>Created At: {{ todo.createdAt | date: 'short' }}</p>
+        @if (todo?.updatedAt) {
+          <p>Updated At: {{ todo.updatedAt | date: 'short' }}</p>
+        }
+      </div>
+    </app-todo-item>
+    <button class="ui-button back-btn" (click)="navigateBack()">Go Back</button>
+  } @else {
+    <app-ui-empty-placeholder></app-ui-empty-placeholder>
+  }
+</div>
